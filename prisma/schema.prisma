@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  externalId  Int      @unique
+  name        String
+  username    String
+  email       String
+  phone       String
+  website     String
+  city        String
+  companyName String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("users")
+}
