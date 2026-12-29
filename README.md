@@ -1,8 +1,10 @@
 # External API Integration & Database Management
 
+**GitHub Repository:** [Muhammedshafias/External_API](https://github.com/Muhammedshafias/External_API)
+
 ## Project Overview
 
-This project demonstrates external API integration and database management using **NestJS, TypeScript, Prisma ORM, and MySQL**.
+This project demonstrates External API Integration and Database Management using NestJS, TypeScript, Prisma ORM, and MySQL.
 
 The application fetches user information from the JSONPlaceholder external API and stores it in a MySQL database. It provides REST API endpoints to synchronize, retrieve, and delete user records.
 
@@ -15,6 +17,7 @@ The application fetches user information from the JSONPlaceholder external API a
 - **HTTP Client:** Axios
 - **API Testing:** Postman
 - **External API:** JSONPlaceholder
+- **Runtime:** Node.js
 
 ## Features
 
@@ -24,15 +27,15 @@ The application fetches user information from the JSONPlaceholder external API a
 - Retrieve all users from the database.
 - Retrieve a specific user using their ID.
 - Delete users from the database.
-- Handle invalid user IDs and API errors.
+- Handle invalid user IDs and API synchronization errors.
 
 ## External API
 
-Data is fetched from:
+The application fetches user data from:
 
 https://jsonplaceholder.typicode.com/users
 
-The application maps the following information:
+The following fields are mapped and stored in MySQL:
 
 - External ID
 - Name
@@ -54,13 +57,39 @@ Base URL: `http://localhost:3000`
 | GET | `/users/:id` | Retrieve a user by ID |
 | DELETE | `/users/:id` | Delete a user by ID |
 
+### Example API Requests
+
+**1. Synchronize Users**
+
+```http
+POST http://localhost:3000/users/sync
+```
+
+**2. Get All Users**
+
+```http
+GET http://localhost:3000/users
+```
+
+**3. Get User by ID**
+
+```http
+GET http://localhost:3000/users/1
+```
+
+**4. Delete User**
+
+```http
+DELETE http://localhost:3000/users/1
+```
+
 ## Project Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd external-api
+git clone https://github.com/Muhammedshafias/External_API.git
+cd External_API
 ```
 
 ### 2. Install Dependencies
@@ -81,6 +110,8 @@ PORT=3000
 Replace `YOUR_PASSWORD` with your local MySQL password.
 
 ### 4. Create the MySQL Database
+
+Open MySQL and execute:
 
 ```sql
 CREATE DATABASE external_api_db;
@@ -108,20 +139,17 @@ The application will run at:
 
 `http://localhost:3000`
 
-## API Testing with Postman
+## Database Management
 
-Import the Postman collection from the `postman` folder.
+The application uses Prisma ORM to communicate with the MySQL database.
 
-Test the following requests:
+The `users` table stores the synchronized user information.
 
-1. POST `/users/sync`
-2. GET `/users`
-3. GET `/users/1`
-4. DELETE `/users/1`
+The `externalId` field is unique to prevent duplicate records.
 
-## Duplicate Prevention
+### Duplicate Prevention
 
-The application uses Prisma's `upsert()` operation with a unique `externalId` field.
+The application uses Prisma's `upsert()` operation with the unique `externalId` field.
 
 When synchronization is performed repeatedly, existing users are updated instead of creating duplicate records.
 
@@ -134,17 +162,29 @@ The application handles:
 - Users that do not exist in the database.
 - Database-related errors.
 
+## API Testing with Postman
+
+The API endpoints can be tested using Postman.
+
+The exported Postman collection is available in the `postman` folder.
+
+Collection file:
+
+`postman/external-api.postman_collection.json`
+
 ## Environment Security
 
-The `.env` file contains local database credentials and should not be uploaded to GitHub.
-
-The `.env.example` file provides the required environment variable structure without exposing actual credentials.
+- The `.env` file contains local database credentials and should never be uploaded to GitHub.
+- The `.env.example` file provides the required environment variable structure without exposing actual credentials.
+- Sensitive information is excluded using `.gitignore`.
 
 ## Author
 
 **Muhammed Shafi A S**
 
 Computer Science and Engineering
+
+GitHub: [@Muhammedshafias](https://github.com/Muhammedshafias)
 
 ## License
 
