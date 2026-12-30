@@ -67,7 +67,6 @@ export class UsersService {
       );
     }
   }
-
   // Get all users
   async findAll() {
     return this.prisma.user.findMany();

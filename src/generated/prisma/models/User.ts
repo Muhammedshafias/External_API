@@ -46,6 +46,7 @@ export type UserMinAggregateOutputType = {
   website: string | null
   city: string | null
   companyName: string | null
+  password: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +61,7 @@ export type UserMaxAggregateOutputType = {
   website: string | null
   city: string | null
   companyName: string | null
+  password: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +76,7 @@ export type UserCountAggregateOutputType = {
   website: number
   city: number
   companyName: number
+  password: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -100,6 +103,7 @@ export type UserMinAggregateInputType = {
   website?: true
   city?: true
   companyName?: true
+  password?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -114,6 +118,7 @@ export type UserMaxAggregateInputType = {
   website?: true
   city?: true
   companyName?: true
+  password?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -128,6 +133,7 @@ export type UserCountAggregateInputType = {
   website?: true
   city?: true
   companyName?: true
+  password?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -229,6 +235,7 @@ export type UserGroupByOutputType = {
   website: string
   city: string
   companyName: string
+  password: string | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -266,6 +273,7 @@ export type UserWhereInput = {
   website?: Prisma.StringFilter<"User"> | string
   city?: Prisma.StringFilter<"User"> | string
   companyName?: Prisma.StringFilter<"User"> | string
+  password?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
@@ -280,6 +288,7 @@ export type UserOrderByWithRelationInput = {
   website?: Prisma.SortOrder
   city?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.UserOrderByRelevanceInput
@@ -298,6 +307,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   website?: Prisma.StringFilter<"User"> | string
   city?: Prisma.StringFilter<"User"> | string
   companyName?: Prisma.StringFilter<"User"> | string
+  password?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }, "id" | "externalId">
@@ -312,6 +322,7 @@ export type UserOrderByWithAggregationInput = {
   website?: Prisma.SortOrder
   city?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -334,6 +345,7 @@ export type UserScalarWhereWithAggregatesInput = {
   website?: Prisma.StringWithAggregatesFilter<"User"> | string
   city?: Prisma.StringWithAggregatesFilter<"User"> | string
   companyName?: Prisma.StringWithAggregatesFilter<"User"> | string
+  password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -347,6 +359,7 @@ export type UserCreateInput = {
   website: string
   city: string
   companyName: string
+  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -361,6 +374,7 @@ export type UserUncheckedCreateInput = {
   website: string
   city: string
   companyName: string
+  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -374,6 +388,7 @@ export type UserUpdateInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -388,6 +403,7 @@ export type UserUncheckedUpdateInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -402,6 +418,7 @@ export type UserCreateManyInput = {
   website: string
   city: string
   companyName: string
+  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -415,6 +432,7 @@ export type UserUpdateManyMutationInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -429,6 +447,7 @@ export type UserUncheckedUpdateManyInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -449,6 +468,7 @@ export type UserCountOrderByAggregateInput = {
   website?: Prisma.SortOrder
   city?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -468,6 +488,7 @@ export type UserMaxOrderByAggregateInput = {
   website?: Prisma.SortOrder
   city?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -482,6 +503,7 @@ export type UserMinOrderByAggregateInput = {
   website?: Prisma.SortOrder
   city?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -503,6 +525,10 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -519,6 +545,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   website?: boolean
   city?: boolean
   companyName?: boolean
+  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -535,11 +562,12 @@ export type UserSelectScalar = {
   website?: boolean
   city?: boolean
   companyName?: boolean
+  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "name" | "username" | "email" | "phone" | "website" | "city" | "companyName" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "name" | "username" | "email" | "phone" | "website" | "city" | "companyName" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
@@ -554,6 +582,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     website: string
     city: string
     companyName: string
+    password: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -934,6 +963,7 @@ export interface UserFieldRefs {
   readonly website: Prisma.FieldRef<"User", 'String'>
   readonly city: Prisma.FieldRef<"User", 'String'>
   readonly companyName: Prisma.FieldRef<"User", 'String'>
+  readonly password: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

@@ -17,6 +17,7 @@ model User {
   website     String
   city        String
   companyName String
+  password    String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
